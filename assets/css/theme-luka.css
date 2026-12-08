@@ -554,7 +554,7 @@ body.theme-luka .experience-content p {
 body.theme-luka .exp-title {
   grid-column: 1;
   grid-row: 1;
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--luka-heading);
 }
