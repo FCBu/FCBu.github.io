@@ -913,3 +913,39 @@ body.theme-luka .template-credit {
     transition: none;
   }
 }
+/* --- Mobile overflow fix --- */
+@media (max-width: 600px) {
+  body.theme-luka {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body.theme-luka .wrapper,
+  body.theme-luka .content,
+  body.theme-luka .section,
+  body.theme-luka .section-body {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  body.theme-luka .section-body,
+  body.theme-luka .experience-content,
+  body.theme-luka .project-card,
+  body.theme-luka .publications,
+  body.theme-luka .award-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  body.theme-luka img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body.theme-luka pre {
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+  }
+}
