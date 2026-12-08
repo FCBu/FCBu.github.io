@@ -455,19 +455,6 @@ body.theme-luka .institution-logo {
   flex-shrink: 0;
 }
 
-/* Timeline: a short connector between two neighbouring logos */
-body.theme-luka .exp-list.timeline .experience-item::after {
-  content: '';
-  position: absolute;
-  left: 23px;
-  top: 53px;
-  bottom: -17px;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--luka-hairline);
-  transition: opacity 0.3s ease;
-}
-
 body.theme-luka .exp-list.timeline .exp-more .experience-item:last-child::after {
   display: none;
 }
