@@ -1,526 +1,493 @@
-/* ============================================
-   Blog pages (list + article), built by _blog/build.py
-   Reuses the variables and chrome from theme-luka.css
-   ============================================ */
-
-:root {
-  --luka-code-bg: rgba(61, 57, 41, 0.06);
-  --luka-code-keyword: #A6452C;
-  --luka-code-string: #4D7A3A;
-  --luka-code-number: #9A6700;
-  --luka-code-comment: #9A9384;
-  --luka-code-title: #2F6F8F;
-  --luka-code-type: #7A5AA6;
-  --luka-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --luka-code-bg: rgba(255, 255, 255, 0.08);
-    --luka-code-keyword: #E8956F;
-    --luka-code-string: #A3C28A;
-    --luka-code-number: #E0B872;
-    --luka-code-comment: #7F796E;
-    --luka-code-title: #8CC4DE;
-    --luka-code-type: #C3A6E8;
-  }
-}
-
-[data-theme="dark"] {
-  --luka-code-bg: rgba(255, 255, 255, 0.08);
-  --luka-code-keyword: #E8956F;
-  --luka-code-string: #A3C28A;
-  --luka-code-number: #E0B872;
-  --luka-code-comment: #7F796E;
-  --luka-code-title: #8CC4DE;
-  --luka-code-type: #C3A6E8;
-}
-
-/* --- Layout: single centered column --- */
-body.page-blog .blog-main {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 112px 24px 64px;
-  box-sizing: border-box;
-  min-height: calc(100vh - 140px);
-}
-
-body.theme-luka.page-blog .site-footer {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 24px 40px;
-}
-
-/* --- Post list --- */
-body.page-blog .blog-header {
-  margin-bottom: 36px;
-}
-
-body.page-blog .blog-title {
-  font-family: var(--luka-font-serif);
-  font-size: 40px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  margin: 0;
-}
-
-body.page-blog .post-year {
-  margin-bottom: 36px;
-}
-
-body.page-blog .post-year-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 20px;
-  margin-bottom: 6px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--luka-hairline);
-}
-
-body.page-blog .post-year-title {
-  font-family: var(--luka-font-serif);
-  font-size: 22px;
-  font-weight: 600;
-  margin: 0;
-}
-
-body.page-blog .post-year-note {
-  font-size: 13px;
-  color: var(--luka-secondary);
-  margin: 0;
-}
-
-body.page-blog .post-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-body.page-blog .post-item {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  margin: 0 -14px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  transition: background-color 0.2s ease;
-}
-
-body.page-blog .post-item:hover {
-  background-color: var(--luka-accent-soft);
-}
-
-body.page-blog .post-item-date {
-  flex-shrink: 0;
-  width: 44px;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  color: var(--luka-secondary);
-}
-
-body.page-blog .post-item-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-body.page-blog .post-item-title {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--luka-heading);
-  transition: color 0.2s ease;
-}
-
-body.page-blog .post-item:hover .post-item-title {
-  color: var(--luka-accent-text);
-}
-
-body.page-blog .post-item-desc {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--luka-secondary);
-}
-
-/* --- Article header --- */
-body.page-blog .post-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--luka-secondary);
-  margin-bottom: 28px;
-  transition: color 0.2s ease;
-}
-
-body.page-blog .post-back i {
-  font-size: 11px;
-  transition: transform 0.2s ease;
-}
-
-body.page-blog .post-back:hover {
-  color: var(--luka-accent-text);
-}
-
-body.page-blog .post-back:hover i {
-  transform: translateX(-3px);
-}
-
-body.page-blog .post-header {
-  margin-bottom: 36px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--luka-hairline);
-}
-
-body.page-blog .post-title {
-  font-family: var(--luka-font-serif);
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  margin: 0 0 14px;
-}
-
-body.page-blog .post-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  color: var(--luka-secondary);
-  margin: 0;
-}
-
-body.page-blog .post-meta time {
-  margin-right: 6px;
-}
-
-body.page-blog .post-tag {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--luka-accent-text);
-  background: var(--luka-accent-soft);
-  border: 1px solid var(--luka-border);
-  padding: 1px 9px;
-  border-radius: 999px;
-}
-
-/* --- Article body --- */
-body.page-blog .prose {
-  font-size: 16px;
-  line-height: 1.85;
-  overflow-wrap: break-word;
-}
-
-body.page-blog .prose > :first-child {
-  margin-top: 0;
-}
-
-body.page-blog .prose p {
-  margin: 0 0 1.1em;
-}
-
-body.page-blog .prose h1,
-body.page-blog .prose h2,
-body.page-blog .prose h3,
-body.page-blog .prose h4,
-body.page-blog .prose h5,
-body.page-blog .prose h6 {
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 1.9em 0 0.7em;
-  scroll-margin-top: 84px;
-}
-
-body.page-blog .prose h1,
-body.page-blog .prose h2 {
-  font-size: 24px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--luka-hairline);
-}
-
-body.page-blog .prose h3 {
-  font-size: 20px;
-}
-
-body.page-blog .prose h4 {
-  font-size: 17px;
-}
-
-body.page-blog .prose h5,
-body.page-blog .prose h6 {
-  font-size: 16px;
-  color: var(--luka-secondary);
-}
-
-body.page-blog .prose a {
-  text-decoration: underline;
-  text-decoration-color: var(--luka-border);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease;
-}
-
-body.page-blog .prose a:hover {
-  text-decoration-color: currentColor;
-}
-
-body.page-blog .prose strong {
-  color: var(--luka-heading);
-}
-
-body.page-blog .prose ul,
-body.page-blog .prose ol {
-  margin: 0 0 1.1em;
-  padding-left: 1.6em;
-}
-
-body.page-blog .prose li {
-  margin: 0.3em 0;
-}
-
-body.page-blog .prose li > ul,
-body.page-blog .prose li > ol {
-  margin: 0.3em 0;
-}
-
-body.page-blog .prose li > p {
-  margin: 0.4em 0;
-}
-
-body.page-blog .prose li > h1,
-body.page-blog .prose li > h2,
-body.page-blog .prose li > h3,
-body.page-blog .prose li > h4 {
-  margin: 0.6em 0 0.4em;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-body.page-blog .prose li::marker {
-  color: var(--luka-secondary);
-}
-
-body.page-blog .prose blockquote {
-  margin: 0 0 1.1em;
-  padding: 2px 0 2px 18px;
-  border-left: 3px solid var(--luka-accent);
-  color: var(--luka-secondary);
-}
-
-body.page-blog .prose blockquote p:last-child {
-  margin-bottom: 0;
-}
-
-body.page-blog .prose hr {
-  border: none;
-  border-top: 1px solid var(--luka-hairline);
-  margin: 2em 0;
-}
-
-body.page-blog .prose img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1.4em auto;
-  border-radius: 10px;
-}
-
-body.page-blog .prose table {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  overflow-x: auto;
-  border-collapse: collapse;
-  margin: 0 0 1.1em;
-  font-size: 14.5px;
-}
-
-body.page-blog .prose th,
-body.page-blog .prose td {
-  padding: 7px 14px;
-  border: 1px solid var(--luka-hairline);
-}
-
-body.page-blog .prose th {
-  font-weight: 600;
-  background: var(--luka-code-bg);
-}
-
-/* --- Code --- */
-body.page-blog .prose code {
-  font-family: var(--luka-font-mono);
-  font-size: 0.87em;
-  padding: 0.15em 0.4em;
-  border-radius: 5px;
-  background: var(--luka-code-bg);
-}
-
-body.page-blog .prose pre {
-  margin: 0 0 1.3em;
-  padding: 16px 18px;
-  max-height: 520px;
-  overflow: auto;
-  background: var(--luka-surface);
-  border: 1px solid var(--luka-hairline);
-  border-radius: 12px;
-  line-height: 1.6;
-  tab-size: 4;
-}
-
-body.page-blog .prose pre code,
-body.page-blog .prose pre code.hljs {
-  display: block;
-  padding: 0;
-  font-size: 13.5px;
-  background: none;
-  border-radius: 0;
-  color: var(--luka-text);
-  white-space: pre;
-}
-
-body.page-blog .hljs-keyword,
-body.page-blog .hljs-literal,
-body.page-blog .hljs-selector-tag {
-  color: var(--luka-code-keyword);
-}
-
-body.page-blog .hljs-string,
-body.page-blog .hljs-char,
-body.page-blog .hljs-meta .hljs-string {
-  color: var(--luka-code-string);
-}
-
-body.page-blog .hljs-number,
-body.page-blog .hljs-symbol {
-  color: var(--luka-code-number);
-}
-
-body.page-blog .hljs-comment,
-body.page-blog .hljs-quote {
-  color: var(--luka-code-comment);
-  font-style: italic;
-}
-
-body.page-blog .hljs-title,
-body.page-blog .hljs-title.function_,
-body.page-blog .hljs-section {
-  color: var(--luka-code-title);
-}
-
-body.page-blog .hljs-type,
-body.page-blog .hljs-built_in,
-body.page-blog .hljs-meta,
-body.page-blog .hljs-meta .hljs-keyword {
-  color: var(--luka-code-type);
-}
-
-/* --- Math --- */
-body.page-blog .prose div.arithmatex {
-  margin: 0 0 1.1em;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 2px 0;
-}
-
-body.page-blog .prose .katex {
-  font-size: 1.08em;
-}
-
-body.page-blog .prose .katex-display {
-  margin: 0.6em 0;
-}
-
-/* --- Previous / next --- */
-body.page-blog .post-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 56px;
-  padding-top: 28px;
-  border-top: 1px solid var(--luka-hairline);
-}
-
-body.page-blog .post-nav-link {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  background: var(--luka-surface);
-  border: 1px solid var(--luka-hairline);
-  border-radius: 12px;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-body.page-blog .post-nav-link.next {
-  grid-column: 2;
-  text-align: right;
-}
-
-body.page-blog .post-nav-link:hover {
-  transform: translateY(-2px);
-  border-color: var(--luka-border);
-  box-shadow: 0 8px 22px var(--luka-card-shadow);
-}
-
-body.page-blog .post-nav-label {
-  font-size: 12px;
-  color: var(--luka-secondary);
-}
-
-body.page-blog .post-nav-label i {
-  font-size: 10px;
-}
-
-body.page-blog .post-nav-title {
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--luka-heading);
-}
-
-/* --- Responsive --- */
-@media (max-width: 600px) {
-  body.page-blog .blog-main {
-    padding: 92px 20px 48px;
-  }
-
-  body.theme-luka.page-blog .site-footer {
-    padding: 0 20px 32px;
-  }
-
-  body.page-blog .blog-title {
-    font-size: 34px;
-  }
-
-  body.page-blog .post-title {
-    font-size: 27px;
-  }
-
-  body.page-blog .post-item {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  body.page-blog .prose pre {
-    margin-left: -20px;
-    margin-right: -20px;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-
-  body.page-blog .post-nav {
-    grid-template-columns: 1fr;
-  }
-
-  body.page-blog .post-nav-link.next {
-    grid-column: 1;
-  }
-}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Publications - Fengchang Bu</title>
+  <meta name="description" content="Publications by Fengchang Bu.">
+
+  <link rel="stylesheet" href="../assets/css/theme-luka.css">
+  <link rel="stylesheet" href="../assets/css/blog.css">
+
+  <style>
+    .publications-main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 110px 40px 60px;
+      box-sizing: border-box;
+    }
+
+    .publications-title {
+      font-family: var(--luka-font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--luka-heading);
+      margin: 0 0 20px;
+    }
+
+    .export-row {
+      margin-bottom: 36px;
+    }
+
+    .export-button {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--luka-border);
+      border-radius: 6px;
+      background: var(--luka-accent-soft);
+      color: var(--luka-accent-text);
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .export-button:hover {
+      background: var(--luka-accent);
+      color: #FFFFFF;
+    }
+
+    .publication-category {
+      margin-bottom: 32px;
+    }
+
+    .publication-category h2 {
+      font-family: var(--luka-font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--luka-heading);
+      margin: 0 0 14px;
+    }
+
+    .publication-category ol {
+      padding-left: 25px;
+      margin: 0;
+    }
+
+    .publication-category li {
+      padding: 5px 0;
+      line-height: 1.7;
+      color: var(--luka-text);
+    }
+
+    .publication-category a {
+      color: var(--luka-accent-text);
+      text-decoration: none;
+    }
+
+    .publication-category a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .publications-main {
+        padding: 90px 20px 40px;
+      }
+
+      .publications-title {
+        font-size: 28px;
+      }
+
+      .publication-category h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body class="theme-luka">
+
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="../">Home</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link active" href="../blog/">Publications</a>
+
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Publications -->
+  <main class="publications-main">
+
+    <h1 class="publications-title">Publications</h1>
+
+    <!-- Export button -->
+    <div class="export-row">
+      <button
+        type="button"
+        class="export-button"
+        id="exportPublications"
+      >
+        Export All Publications (.txt)
+      </button>
+    </div>
+
+    <!-- 1. First-author Papers and Preprints -->
+    <section class="publication-category">
+      <h2>First-author papers/preprints</h2>
+
+      <ol>
+        <li>
+          <a href="https://doi.org/10.1016/j.epsl.2026.120480" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M., Liu, W., Xue, L. & Merrien-Soukatchoff, V. 2026. Rock-bridge resistance and failure modes are controlled by ligament stress paths. Earth and Planetary Science Letters, 698, 120480. https://doi.org/10.1016/j.epsl.2026.120480
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.ijrmms.2026.106400" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Lin, R., Jaboyedoff, M., Liu, W. & Xue, L. 2026. Parametric calibration in bonded block models for simulating mechanical behaviours of intact rocks using machine learning. International Journal of Rock Mechanics and Mining Sciences, 199, 106400. https://doi.org/10.1016/j.ijrmms.2026.106400
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.jrmge.2025.12.034" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Lin, R., Jaboyedoff, M., Liu, W. & Xue, L. 2026. An adaptive UDEC calibration tool for modelling intact rocks based on machine learning. Journal of Rock Mechanics and Geotechnical Engineering. https://doi.org/10.1016/j.jrmge.2025.12.034
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.jrmge.2024.05.030" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M., Derron, M.-H., Xue, L., Cui, Y. & Xu, C. 2025. Parametric study to implement a water-weakening process in UDEC. Journal of Rock Mechanics and Geotechnical Engineering, 17(3), 1378–1386. https://doi.org/10.1016/j.jrmge.2024.05.030
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1007/s00603-022-02952-2" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Xue, L., Zhai, M., Xu, C. & Cui, Y. 2022. Numerical investigation of the scale effects of rock bridges. Rock Mechanics and Rock Engineering, 55(9), 5671–5685. https://doi.org/10.1007/s00603-022-02952-2
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1038/s41598-021-03910-8" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Xue, L., Zhai, M., Huang, X., Dong, J., Liang, N. & Xu, C. 2022. Evaluation of the characterization of acoustic emission of brittle rocks from the experiment to numerical simulation. Scientific Reports, 12(1), 498. https://doi.org/10.1038/s41598-021-03910-8
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.48550/arXiv.2611.38392" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M. & Xue, L. 2026. Rock-bridge failure criteria [preprint]. https://doi.org/10.48550/arXiv.2611.38392
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.48550/arXiv.2611.39086" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M. & Xue, L. 2026. Rock-bridge mechanics: A review [preprint]. https://doi.org/10.48550/arXiv.2611.39086
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M., Zhang, X. & Xue, L. 2026. Resistance and failure modes of a sandstone rock bridge in tension [preprint]. 
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M. & Xue, L. 2026. Theoretical and numerical investigation of rock bridge failure in direct shear [preprint]. 
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M. & Xue, L. 2026. How rock bridge failure triggers rockslides? Insights from rock bridge failure criteria and UDEC simulation [preprint]. 
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 2. Co-authored Papers -->
+    <section class="publication-category">
+      <h2>Co-authored Papers</h2>
+
+      <ol>
+        <li>
+          <a href="https://doi.org/10.1038/s41598-025-94972-5" target="_blank" rel="noopener noreferrer">
+            Xue, L., <strong>Bu, F.</strong>, Chen, H., Xu, C., Cui, Y. & Ding, H. 2025. Numerical investigation of the mechanical behaviours of a pair of rock bridges at diverse scales in direct shear. Scientific Reports, 15(1), 10541. https://doi.org/10.1038/s41598-025-94972-5
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.tafmec.2022.103343" target="_blank" rel="noopener noreferrer">
+            Zhai, M., Xue, L., <strong>Bu, F.</strong>, Yang, B., Huang, X., Liang, N. & Ding, H. 2022. Effects of bedding planes on progressive failure of shales under uniaxial compression: Insights from acoustic emission characteristics. Theoretical and Applied Fracture Mechanics, 119:103343. https://doi.org/10.1016/j.tafmec.2022.103343
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.compgeo.2022.104955" target="_blank" rel="noopener noreferrer">
+            Zhai, M., Xue, L., <strong>Bu, F.</strong>, Yang, B. & Ding, H. 2022. Microcracking behaviors and acoustic emission characteristics of granite subjected to direct shear based on a novel grain-based model. Computers and Geotechnics, 151:104955. https://doi.org/10.1016/j.compgeo.2022.104955
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.jag.2026.105617" target="_blank" rel="noopener noreferrer">
+            Lin, R., Jaboyedoff, M., Lu, T. & <strong>Bu, F.</strong> 2026. Image-projected apparent particle size distribution estimation in rock avalanches using direct deep regression from UAV imagery. International Journal of Applied Earth Observation and Geoinformation, 154:105617. https://doi.org/10.1016/j.jag.2026.105617
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1007/s10064-024-03598-w" target="_blank" rel="noopener noreferrer">
+            Cui, Y., Xue, L., Xu, C., <strong>Bu, F.</strong> & Zhai, M. 2024. Damage mechanism evolution of red sandstone under drying–wetting cycles: Experiment and discrete element modeling. Bulletin of Engineering Geology and the Environment, 83:96. https://doi.org/10.1007/s10064-024-03598-w
+          </a>
+        </li>
+
+        <li>
+          <a href="YOUR_PAPER_LINK_3" target="_blank" rel="noopener noreferrer">
+            Cui, Y., Xu, C., Xue, L., <strong>Bu, F.</strong> & Zhu, J. 2025. Cracking mechanism and acoustic emission characteristics of granite under varying thermal effects. Scientific Reports, 15(1):29671. https://doi.org/10.1038/s41598-025-14590-z
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.enggeo.2025.108129" target="_blank" rel="noopener noreferrer">
+            Lin, R., Jaboyedoff, M., Strom, A., Derron, M.-H. & <strong>Bu, F.</strong> 2025. Analysis of main parameters controlling rock avalanche propagation based on machine learning. Engineering Geology. 353:108129. https://doi.org/10.1016/j.enggeo.2025.108129
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.conbuildmat.2023.132523" target="_blank" rel="noopener noreferrer">
+            Xu, C., Xue, L., Cui, Y., Zhai, M. & <strong>Bu, F.</strong> 2023. Critical slowing down phenomenon for predicting the failure of solid rocks and cement mortar materials: Insight from acoustic emission multiparameters. Construction and Building Materials, 399:132523. https://doi.org/10.1016/j.conbuildmat.2023.132523
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1007/s40948-023-00627-y" target="_blank" rel="noopener noreferrer">
+            Cui, Y., Xue, L., Zhai, M., Xu, C., <strong>Bu, F.</strong> & Wan, L. 2023. Experimental investigation on the influence on mechanical properties and acoustic emission characteristics of granite after heating and water-cooling cycles. Geomechanics and Geophysics for Geo-Energy and Geo-Resources, 9(1):88. https://doi.org/10.1007/s40948-023-00627-y
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1007/s00603-026-05672-z" target="_blank" rel="noopener noreferrer">
+           Liu, W., Ma, L., Ma, S., Liang, H., Gao, Q., <strong>Bu, F.</strong> & Xu, Y. 2026. Predicting the failure of rock using critical slowing down theory on infrared radiation temperature characteristics: Insight from noise correction. Rock Mechanics and Rock Engineering. https://doi.org/10.1007/s00603-026-05672-z
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1061/jmcee7.mteng-16159" target="_blank" rel="noopener noreferrer">
+            Xu, C., Xue, L., Cui, Y., Jiang, T., Zhai, M. & <strong>Bu, F.</strong> 2024. Staged damage behavior and acoustic emission characteristics of rock-like materials under the coupled effects of clay mineral content and uniaxial loading. Journal of Materials in Civil Engineering, 36(1):04023499. https://doi.org/10.1061/jmcee7.mteng-16159
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1016/j.ijmst.2024.08.003" target="_blank" rel="noopener noreferrer">
+            Liu, W., Ma, L., Jaboyedoff, M., Derron, M.-H., Gao, Q., <strong>Bu, F.</strong> & Sun, H. 2024. Extraction of the key infrared radiation temperature features concerning stress and crack evolution of loaded rocks. International Journal of Mining Science and Technology. https://doi.org/10.1016/j.ijmst.2024.08.003
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.2113/2022/6499724" target="_blank" rel="noopener noreferrer">
+            Xu, C., Xue, L., Cui, Y., Guo, S., Zhai, M. & <strong>Bu, F.</strong> 2022. A new multi-objective comprehensive optimization model for homogeneous slope reinforced by anti-slide piles: Insights from numerical simulation. Lithosphere, 2022: 6499724. https://doi.org/10.2113/2022/6499724
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/" target="_blank" rel="noopener noreferrer">
+            Wang, H., Xue, L., Ding, H., Wei, X., Li, L. & <strong>Bu, F.</strong> 2022. Analysis of mechanical properties of Elsholtzia root in the small watershed of Reshui River, Science Technology and Engineering, 22(17):6894–6903.
+          </a>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- 3. Conference Papers -->
+    <section class="publication-category">
+      <h2>Conference Papers</h2>
+
+      <ol>
+        <li>
+          <a href="https://doi.org/10.68732/bb74af927b274878" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Lin, R. & Jaboyedoff, M. 2026. A machine learning-based tool for calibrating UDEC-BBM parameters for modelling intact rocks. ISRM European Rock Mechanics Symposium 2026, Skopje, North Macedonia, 15–19 September 2026. https://doi.org/10.68732/bb74af927b274878
+          </a>
+        </li>
+
+        <li>
+          <a href="https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Calibrating+parameters+for+modelling+rocks+using+AI%3A+An+implementation+in+discrete+element+method&btnG=" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M. & Lin, R. 2026. Calibrating parameters for modelling rocks using AI: An implementation in discrete element method. First World Congress of International Consortium on Geo-disaster Reduction, Hongkong, China, 9–12 August 2026, ID 59.
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.5194/egusphere-egu25-12136" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Lin, R. & Jaboyedoff, M. 2025. AI calibration of modelling parameters in UDEC. EGU General Assembly 2025, Vienna, Austria, 27 April–2 May 2025, EGU25-12136. https://doi.org/10.5194/egusphere-egu25-12136
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.5194/egusphere-egu23-12979" target="_blank" rel="noopener noreferrer">
+            <strong>Bu, F.</strong>, Jaboyedoff, M., Derron, M.-H. & Xue, L. 2023. Parametric study to characterize water-weakening effects in UDEC. EGU General Assembly 2023, Vienna, Austria, 24–28 April 2023, EGU23-12979. https://doi.org/10.5194/egusphere-egu23-12979
+          </a>
+        </li>
+
+        <li>
+            <strong>Bu, F.</strong>, Xue, L., Huang, X., Zhai, M. & Jaboyedoff, M. 2023. Evaluation of tested and simulated acoustic emission characteristics of rocks. XIV Congress of the International Association for Engineering Geology and the Environment 2023, Chengdu, China, 21–27 September 2023, page 465.
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.1201/9781003429234-439" target="_blank" rel="noopener noreferrer">
+            Jaboyedoff, M., <strong>Bu, F.</strong>, Chalé, A., Choanji, T., Derron, M.-H., et al. 2024. Toward the assessment of the rockfall sources hazard failure using 3D point clouds and remote sensing techniques. ISRM European Rock Mechanics Symposium 2024, Alicante, Spain, 15–19 July 2024. https://doi.org/10.1201/9781003429234-439
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.5194/egusphere-egu26-12588" target="_blank" rel="noopener noreferrer">
+            Chalé, A., <strong>Bu, F.</strong>, Jaboyedoff, M. & Derron, M.-H. 2026. Framework for measuring deformation of cylindrical sample in 2D DIC. EGU General Assembly 2026, Vienna, Austria, 3–8 May 2026, EGU26-12588. https://doi.org/10.5194/egusphere-egu26-12588
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.5194/egusphere-egu25-11784" target="_blank" rel="noopener noreferrer">
+            Chalé, A., <strong>Bu, F.</strong>, Jaboyedoff, M., Costa, S., Maquaire, O., et al. 2025. The influence of weathering on the mechanical properties of chalk: Study of the Saint Marguerite chalk. EGU General Assembly 2025, Vienna, Austria, 27 April–2 May 2025, EGU25-11784. https://doi.org/10.5194/egusphere-egu25-11784
+          </a>
+        </li>
+
+        <li>
+            Chalé, A., <strong>Bu, F.</strong>, Jaboyedoff, M. & Derron, M.-H. 2025. Amélioration de la DIC pour les essais de compression uniaxiale sur échantillons cylindriques. Journées Aléas Gravitaires 2025, Aosta, Italy, 25 September 2025, page 59.
+          </a>
+        </li>
+
+        <li>
+          <a href="https://doi.org/10.68732/bb74af927b274878" target="_blank" rel="noopener noreferrer">
+            Chalé, A., <strong>Bu, F.</strong>, Jaboyedoff, M. & Derron, M.-H. 2025. Improving digital image correlation (DIC) for uniaxial compression tests on cylindrical samples. 6th Virtual Geoscience Conference, Lausanne, Switzerland, 9–12 September 2025, page 13–14.
+          </a>
+        </li>
+
+        <li>
+            Lin, R., Jaboyedoff, M., Strom, A., Derron, M.-H. & <strong>Bu, F.</strong> 2025. Machine learning analysis of controlling parameters in rock avalanche propagation. Rock Slope and Gravity 2025, 26–28 November 2025, Lausanne, Switzerland, page 27.
+          </a>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- 4. P.R.C. Patents -->
+    <section class="publication-category">
+      <h2>P.R.C. Patents</h2>
+
+      <ol>
+        <li>
+            <strong>Bu, F.</strong>, Xue, L., Xu, C., Cui, Y., Zhai, M. & Wang H. 2023. Discrete element method-based simulation method and system for water-weakening effect on rock strength [patent]. National Intellectual Property Administration, PRC, ZL202310250468.5
+          </a>
+        </li>
+
+        <li>
+            Lin, R., <strong>Bu, F.</strong>, Xue, L., Zhou, Y., Chen, H. & Qin, S. 2025. A method, apparatus, device, and medium for determining parameters of a block-based discrete element method [patent]. National Intellectual Property Administration, PRC, ZL202510404950.9
+          </a>
+        </li>
+
+        <li>
+            Xue, L., <strong>Bu, F.</strong>, Zhai, M., Huang, X., Xu, C. & Wang H. 2020. Discrete element method-based simulation method and system for acoustic emission. National Intellectual Property Administration, PRC, ZL202011518985.9
+          </a>
+        </li>
+
+        <li>
+            Zhang, C., <strong>Bu, F.</strong>, Wei, R. & Wang, P. 2018. Drop-bottom tramcar with upper curved rail by side-wall compression. National Intellectual Property Administration, PRC, ZL201811116929.5
+          </a>
+        </li>
+
+        <li>
+             Xu, C., Xue, L., Cui, Y., Zhai, M., <strong>Bu, F.</strong>, Zhao, H. & Guo, S. 2020. Optimal design method and system for slope reinforcement with anti-slide piles. National Intellectual Property Administration, PRC, ZL202011559525.0
+          </a>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- 5. U.S. Patents -->
+    <section class="publication-category">
+      <h2>U.S. Patents</h2>
+
+      <ol>
+        <li>
+            Xue, L., <strong>Bu, F.</strong>, Zhai, M., Huang, X., Xu, C. & Wang, H. 2022. Discrete element method-based simulation method and system for acoustic emission. United States Patent and Trademark Office, US11314910B1
+          </a>
+        </li>
+
+        <li>
+            Xue, L., Xu, C., Cui, Y., Zhai, M., <strong>Bu, F.</strong>, Zhao, H. & Guo, S. 2022. Optimal design method and system for slope reinforcement with anti-slide piles. United States Patent and Trademark Office, US11459722B2
+          </a>
+        </li>
+
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>
+      &copy; 2026 Fengchang Bu
+    </p>
+  </footer>
+
+  <!-- Export all publications as TXT -->
+  <script>
+    document.getElementById("exportPublications").addEventListener("click", function () {
+      const categories = document.querySelectorAll(".publication-category");
+
+      let content = "Publications\n";
+      content += "Fengchang Bu\n";
+      content += "========================================\n\n";
+
+      categories.forEach(function (category) {
+        const heading = category.querySelector("h2");
+        const items = category.querySelectorAll("ol li");
+
+        content += heading.textContent.trim() + "\n";
+        content += "----------------------------------------\n";
+
+        items.forEach(function (item, index) {
+          const link = item.querySelector("a");
+          const title = link ? link.textContent.trim() : item.textContent.trim();
+          const url = link ? link.href : "";
+
+          content += (index + 1) + ". " + title + "\n";
+
+          if (url && !url.startsWith("javascript:")) {
+            content += "   Link: " + url + "\n";
+          }
+
+          content += "\n";
+        });
+
+        content += "\n";
+      });
+
+      const blob = new Blob(
+        ["\uFEFF" + content],
+        { type: "text/plain;charset=utf-8" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement("a");
+
+      downloadLink.href = url;
+      downloadLink.download = "Publications_Fengchang Bu.txt";
+
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+  <!-- Theme -->
+  <script src="../assets/js/theme.js"></script>
+
+</body>
+</html>
