@@ -438,7 +438,7 @@ body.theme-luka .cv-updated {
 body.theme-luka .exp-list {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 body.theme-luka .experience-item {
@@ -555,7 +555,7 @@ body.theme-luka .experience-content p {
 body.theme-luka .exp-title {
   grid-column: 1;
   grid-row: 1;
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--luka-heading);
 }
