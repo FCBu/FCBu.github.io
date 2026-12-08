@@ -689,11 +689,17 @@ body.theme-luka .publications ol.bibliography li:last-child {
 
 body.theme-luka .venue-badge {
   display: inline-block;
+  max-width: 100%;
   margin-right: 4px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  box-sizing: border-box;
+  line-height: 1.5;
+  vertical-align: middle;
   color: var(--luka-accent-text);
   background: var(--luka-accent-soft);
   border: 1px solid var(--luka-border);
